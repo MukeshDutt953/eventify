@@ -1,0 +1,60 @@
+@eventId = 6b1aaed2fed4b30732274343
+
+### Landing page: get (defaults, saved = false)
+GET http://localhost:5000/api/events/{{eventId}}/landing-page
+
+### Landing page: save
+PUT http://localhost:5000/api/events/{{eventId}}/landing-page
+Content-Type: application/json
+
+{
+  "theme": {
+    "primaryColor": "#4f46e5",
+    "backgroundColor": "#ffffff",
+    "textColor": "#111827",
+    "fontFamily": "Inter, sans-serif"
+  },
+  "sections": [
+    { "type": "hero", "title": "Tech Fest 2027", "enabled": true,
+      "content": { "heading": "Tech Fest 2027", "subheading": "Build. Learn. Compete.", "bannerImage": "", "buttonText": "Register Now" } },
+    { "type": "about", "title": "About the Event", "enabled": true,
+      "content": { "text": "Annual college tech fest", "highlights": ["Hackathon", "Workshops"] } },
+    { "type": "faqs", "title": "FAQs", "enabled": true,
+      "content": { "items": [ { "question": "Is it free?", "answer": "Yes" } ] } }
+  ]
+}
+
+### Registration form: get (defaults)
+GET http://localhost:5000/api/events/{{eventId}}/registration-form
+
+### Registration form: save
+PUT http://localhost:5000/api/events/{{eventId}}/registration-form
+Content-Type: application/json
+
+{
+  "fields": [
+    { "fieldId": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Your name" },
+    { "fieldId": "email", "label": "Email", "type": "email", "required": true, "placeholder": "you@example.com" },
+    { "fieldId": "phone", "label": "Phone Number", "type": "phone", "required": true, "placeholder": "10-digit number" },
+    { "label": "College Name", "type": "text", "required": true },
+    { "label": "Year of Study", "type": "dropdown", "required": false, "options": ["1st", "2nd", "3rd", "4th"] }
+  ]
+}
+
+### Ticket: create General
+POST http://localhost:5000/api/events/{{eventId}}/tickets
+Content-Type: application/json
+
+{ "name": "General Pass", "description": "Open to all", "capacity": 100, "isActive": true }
+
+### Ticket: create Student
+POST http://localhost:5000/api/events/{{eventId}}/tickets
+Content-Type: application/json
+
+{ "name": "Student Pass", "description": "For students", "capacity": 80, "isActive": true }
+
+### Tickets: list
+GET http://localhost:5000/api/events/{{eventId}}/tickets
+
+### Publish (should WORK now)
+PATCH http://localhost:5000/api/events/{{eventId}}/publish
