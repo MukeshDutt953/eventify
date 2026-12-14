@@ -117,31 +117,6 @@ cp .env.example .env
 npm run dev               # http://localhost:5173
 ```
 
-### backend/.env.example
-
-```
-PORT=5000
-NODE_ENV=development
-MONGO_URI=
-JWT_SECRET=
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_USER=
-SMTP_PASS=
-EMAIL_FROM=
-```
-
-### frontend/.env.example
-
-```
-VITE_API_URL=http://localhost:5000/api
-```
-
 ## Test credentials
 
 Organization: `abc@college.com` / `Password@123`
